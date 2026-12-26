@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnHub - Online Learning</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <h2>🎓 Learn<span>Hub</span></h2>
+
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#courses">Courses</a>
+            <a href="#about">About</a>
+            <button id="myLearningBtn">My Learning</button>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <p class="tagline">LEARN. GROW. SUCCEED.</p>
+
+            <h1>Upgrade Your Skills With
+                <span>Online Learning</span>
+            </h1>
+
+            <p>
+                Learn programming, web development and
+                technology from beginner to advanced level.
+            </p>
+
+            <a href="#courses" class="hero-btn">
+                Explore Courses →
+            </a>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div>
+            <h2>50+</h2>
+            <p>Online Courses</p>
+        </div>
+        <div>
+            <h2>10K+</h2>
+            <p>Students</p>
+        </div>
+        <div>
+            <h2>20+</h2>
+            <p>Expert Teachers</p>
+        </div>
+    </section>
+
+    <section class="courses-section" id="courses">
+
+        <h2>Explore Our Courses</h2>
+        <p class="section-subtitle">
+            Choose your favourite course and start learning.
+        </p>
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search courses..."
+        >
+
+        <div class="categories">
+            <button class="filter-btn active" data-category="All">All</button>
+            <button class="filter-btn" data-category="Web Development">Web Development</button>
+            <button class="filter-btn" data-category="Programming">Programming</button>
+            <button class="filter-btn" data-category="Design">Design</button>
+        </div>
+
+        <div class="course-grid" id="courseContainer"></div>
+
+    </section>
+
+    <section class="learning-section" id="learning">
+        <h2>My Learning 🎯</h2>
+        <p class="section-subtitle">
+            Continue your learning journey.
+        </p>
+
+        <div class="course-grid" id="enrolledContainer"></div>
+    </section>
+
+    <section class="about" id="about">
+        <h2>About LearnHub</h2>
+        <p>
+            LearnHub is an online learning platform where
+            students can learn new skills and grow their careers.
+        </p>
+    </section>
+
+    <footer>
+        <p>© 2026 LearnHub | Made with ❤️</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
