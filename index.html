@@ -1,28 +1,91 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Dark Login Page</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
-     <main> 
-    <h1 class = "heading"> hei am raja </h1>
-     <h1 class = "heading"> hei </h1>
-    <h1 class = "heading"> he</h1>
-    <h1 class = "heading"> h </h1>
-    <h1 class = "heading"> fh </h1>
-    <h1 id ="head1"  class = "heading"> a </h1>
-    <h1 class = "heading"> raja </h1>
 
-</main>
-<div>
-    <p>Lorem ipsum dolor sit amet.</p>
+    <div class="background">
+        
+<div class="lamp" id="lamp">
+    <div class="wire"></div>
+    <div class="lamp-head"></div>
+    <div class="light"></div>
 </div>
 
-trgyfdth
-fghjtfgjht
+            
+            
+        
+        </>
 
-     <script src="script.js"></script>
+        <div class="login-card">
+
+            <div class="tabs">
+                <span class="active">WELCOME</span>
+                <span>ACCESS</span>
+            </div>
+
+            <h2>Sign in</h2>
+            <p class="subtitle">Welcome back! Please enter your details.</p>
+
+            <form id="loginForm">
+
+                <label>Email Address</label>
+                <input type="email" id="email"
+                    placeholder="Enter your email" required>
+
+                <div class="password-heading">
+                    <label>Password</label>
+                    <a href="#">Forgot password?</a>
+                </div>
+
+                <div class="password-box">
+                    <input type="password" id="password"
+                        placeholder="Enter your password" required>
+                    <span id="togglePassword">◉</span>
+                </div>
+
+                <div class="remember">
+                    <input type="checkbox" id="remember">
+                    <label for="remember">Keep me signed in</label>
+                </div>
+
+                <button type="submit" class="login-btn">
+                    Sign in
+                </button>
+
+                <div id="message"></div>
+
+            </form>
+
+            <div class="divider">
+                <span></span>
+                <p>OR</p>
+                <span></span>
+            </div>
+
+            <button class="google-btn" type="button">
+                <b>G</b> Continue with Google
+            </button>
+
+            <p class="signup">
+                Don't have an account?
+                <a href="#">Create account</a>
+            </p>
+
+        </div>
+
+        <div class="footer">
+            DESIGNED FOR YOUR EXPERIENCE
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
 </body>
 </html>

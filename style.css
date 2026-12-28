@@ -1,348 +1,540 @@
 
+/* =========================
+   1. GLOBAL RESET
+========================= */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
+    font-family: 'Poppins', sans-serif;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: #0b1020;
-    color: white;
+    background: #070706;
+    color: #fff;
+    min-height: 100vh;
 }
 
-/* Navbar */
+/* =========================
+   2. MAIN BACKGROUND
+========================= */
 
-.navbar {
-    min-height: 75px;
-    padding: 15px 8%;
+.background {
+    min-height: 100vh;
+    width: 100%;
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
-    background: #151c30;
-    position: sticky;
-    top: 0;
-    z-index: 10;
-}
+    position: relative;
+    overflow: hidden;
 
-.navbar h2 {
-    font-size: 27px;
-}
-
-.navbar span {
-    color: #a78bfa;
-}
-
-.nav-links {
-    display: flex;
-    align-items: center;
-    gap: 25px;
-}
-
-.nav-links a {
-    color: #ddd;
-    text-decoration: none;
-}
-
-.nav-links a:hover {
-    color: #a78bfa;
-}
-
-.nav-links button,
-.hero-btn {
-    background: #8b5cf6;
-    color: white;
-    border: none;
-    padding: 12px 18px;
-    border-radius: 8px;
-    cursor: pointer;
-    text-decoration: none;
-}
-
-/* Hero */
-
-.hero {
-    min-height: 450px;
-    display: flex;
-    align-items: center;
-    padding: 70px 10%;
     background:
-        radial-gradient(circle at top right, #493080, transparent 55%),
-        #111827;
+        radial-gradient(
+            ellipse at 50% 30%,
+            #211c14 0%,
+            #100e0a 35%,
+            #080807 70%,
+            #030303 100%
+        );
+
+    transition: background 0.6s ease;
 }
 
-.hero-content {
-    max-width: 700px;
+/* =========================
+   3. INTERACTIVE LAMP
+========================= */
+
+.lamp {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 220px;
+    height: 280px;
+
+    cursor: pointer;
+    z-index: 2;
+    -webkit-tap-highlight-color: transparent;
 }
 
-.tagline {
-    color: #c4b5fd;
-    letter-spacing: 4px;
-    margin-bottom: 20px;
+.wire {
+    width: 2px;
+    height: 65px;
+
+    background: #77705d;
+    margin: auto;
 }
 
-.hero h1 {
-    font-size: clamp(35px, 5vw, 58px);
-    line-height: 1.2;
-    margin-bottom: 20px;
+/* Lamp Head */
+
+.lamp-head {
+    width: 90px;
+    height: 35px;
+
+    margin: auto;
+
+    background: linear-gradient(
+        #454139,
+        #090909
+    );
+
+    border-radius: 50% 50% 10% 10%;
+
+    position: relative;
+    z-index: 3;
+
+    box-shadow: 0 0 10px #000;
+
+    transition: 0.4s;
 }
 
-.hero h1 span {
-    color: #a78bfa;
+/* =========================
+   4. SPOTLIGHT OFF
+========================= */
+
+.light {
+    position: absolute;
+
+    top: 95px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 380px;
+    height: 450px;
+
+    background: radial-gradient(
+        ellipse at top,
+        rgba(255, 211, 145, 0.42) 0%,
+        rgba(255, 190, 110, 0.19) 30%,
+        rgba(255, 180, 90, 0.07) 55%,
+        transparent 75%
+    );
+
+    filter: blur(20px);
+
+    opacity: 0;
+
+    transition: opacity 0.7s ease;
+
+    pointer-events: none;
 }
 
-.hero-content > p:not(.tagline) {
-    color: #b5bfd0;
-    line-height: 1.7;
-    margin-bottom: 30px;
+/* =========================
+   5. SPOTLIGHT ON
+========================= */
+
+.lamp.is-on .light {
+    opacity: 1;
 }
 
-.hero-btn {
-    display: inline-block;
+.lamp.is-on .lamp-head {
+    background: linear-gradient(
+        #c5a16b,
+        #292015
+    );
+
+    box-shadow:
+        0 0 12px #ffdb9c,
+        0 0 30px #e4b86e,
+        0 0 60px #d9a75c;
 }
 
-/* Stats */
+/* =========================
+   6. LOGIN CARD
+========================= */
 
-.stats {
+.login-card {
+    position: relative;
+    z-index: 3;
+
+    width: 380px;
+    padding: 35px;
+    margin-top: 110px;
+
+    background: rgba(12, 10, 8, 0.96);
+
+    border: 1px solid rgba(211, 190, 151, 0.12);
+
+    box-shadow:
+        0 20px 70px rgba(0, 0, 0, 0.8),
+        0 0 30px rgba(193, 155, 99, 0.04);
+
+    backdrop-filter: blur(20px);
+
+    animation: appear 1.2s ease;
+}
+
+/* =========================
+   7. TABS
+========================= */
+
+.tabs {
     display: flex;
-    justify-content: space-around;
-    text-align: center;
-    padding: 35px 8%;
-    background: #151c30;
-}
+    gap: 15px;
 
-.stats h2 {
-    color: #a78bfa;
-    font-size: 30px;
-    margin-bottom: 8px;
-}
+    font-size: 9px;
+    letter-spacing: 2px;
 
-/* Courses */
+    color: #777;
 
-.courses-section,
-.learning-section {
-    padding: 65px 8%;
-}
-
-.courses-section h2,
-.learning-section h2 {
-    font-size: 30px;
     margin-bottom: 12px;
 }
 
-.section-subtitle {
-    color: #aab4c7;
-    margin-bottom: 30px;
+.tabs .active {
+    color: #d8c6a5;
 }
 
-#searchInput {
+/* =========================
+   8. HEADING
+========================= */
+
+h2 {
+    font-size: 27px;
+    font-weight: 400;
+
+    color: #eee3d0;
+
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    font-size: 10px;
+    color: #858078;
+
+    margin-bottom: 27px;
+}
+
+/* =========================
+   9. LABELS
+========================= */
+
+label {
+    font-size: 10px;
+    color: #c2b9aa;
+}
+
+/* =========================
+   10. EMAIL INPUT
+========================= */
+
+input[type="email"] {
     width: 100%;
-    max-width: 500px;
-    padding: 15px;
-    background: #1e293b;
-    border: 1px solid #475569;
-    border-radius: 8px;
-    color: white;
+    height: 42px;
+
+    padding: 0 12px;
+    margin-top: 8px;
+    margin-bottom: 20px;
+
     outline: none;
-    margin-bottom: 25px;
-    font-size: 15px;
-}
 
-.categories {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-bottom: 30px;
-}
+    background: #100e0b;
+    color: #fff;
 
-.filter-btn {
-    background: #1e293b;
-    color: white;
-    border: 1px solid #475569;
-    padding: 10px 18px;
-    border-radius: 25px;
-    cursor: pointer;
-}
+    border: 1px solid #302a21;
 
-.filter-btn.active,
-.filter-btn:hover {
-    background: #8b5cf6;
-    border-color: #8b5cf6;
-}
+    font-size: 11px;
 
-.course-grid {
-    display: grid;
-    grid-template-columns: repeat(
-        auto-fill,
-        minmax(230px, 1fr)
-    );
-    gap: 25px;
-}
-
-.course-card {
-    background: #151e30;
-    border: 1px solid #293449;
-    border-radius: 14px;
-    overflow: hidden;
     transition: 0.3s;
 }
 
-.course-card:hover {
-    transform: translateY(-7px);
-    border-color: #a78bfa;
-    box-shadow: 0 12px 30px #0008;
+input::placeholder {
+    color: #777066;
 }
 
-.course-card img {
+input:focus {
+    border-color: #cbb58c;
+
+    box-shadow:
+        0 0 12px rgba(203, 181, 140, 0.12);
+}
+
+/* =========================
+   11. PASSWORD SECTION
+========================= */
+
+.password-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.password-heading a {
+    font-size: 9px;
+    color: #c1a77e;
+
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.password-heading a:hover {
+    color: #fff0ce;
+}
+
+.password-box {
+    position: relative;
+}
+
+.password-box input {
     width: 100%;
-    height: 165px;
-    object-fit: cover;
+    height: 42px;
+
+    padding: 0 40px 0 12px;
+    margin-top: 8px;
+    margin-bottom: 20px;
+
+    outline: none;
+
+    background: #100e0b;
+    color: #fff;
+
+    border: 1px solid #302a21;
+
+    font-size: 11px;
+
+    transition: 0.3s;
 }
 
-.course-info {
-    padding: 18px;
+.password-box input:focus {
+    border-color: #cbb58c;
 }
 
-.course-info h3 {
-    margin: 12px 0;
-}
+.password-box span {
+    position: absolute;
+    right: 12px;
+    top: 19px;
 
-.course-info p {
-    color: #aab4c7;
-    line-height: 1.5;
-    margin-bottom: 12px;
-}
-
-.course-info .category {
-    color: #c4b5fd;
-    font-size: 12px;
-}
-
-.course-info .price {
-    color: #a78bfa;
-    font-size: 20px;
-    font-weight: bold;
-}
-
-.course-info button {
-    width: 100%;
-    padding: 12px;
-    margin-top: 15px;
-    background: #8b5cf6;
-    color: white;
-    border: none;
-    border-radius: 8px;
+    color: #aaa;
     cursor: pointer;
+    font-size: 13px;
 }
 
-/* Learning */
+/* =========================
+   12. REMEMBER ME
+========================= */
 
-.learning-section {
-    background: #111827;
-    min-height: 250px;
-}
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 7px;
 
-.progress-bar {
-    height: 8px;
-    background: #374151;
-    border-radius: 20px;
-    margin-top: 12px;
-    overflow: hidden;
-}
-
-.progress-fill {
-    height: 100%;
-    background: #a78bfa;
-}
-
-/* About */
-
-.about {
-    text-align: center;
-    padding: 65px 15%;
-}
-
-.about h2 {
+    margin-top: -5px;
     margin-bottom: 20px;
 }
 
-.about p {
-    color: #aab4c7;
-    line-height: 1.8;
+.remember input {
+    accent-color: #d8c6a5;
+    cursor: pointer;
 }
 
-footer {
-    padding: 25px;
+/* =========================
+   13. SIGN IN BUTTON
+========================= */
+
+.login-btn {
+    width: 100%;
+    height: 43px;
+
+    border: none;
+    outline: none;
+
+    background: #e3d4b5;
+    color: #18140f;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+.login-btn:hover {
+    background: #fff0ce;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 5px 20px rgba(227, 212, 181, 0.2);
+}
+
+.login-btn:active {
+    transform: scale(0.98);
+}
+
+/* =========================
+   14. MESSAGE
+========================= */
+
+#message {
+    font-size: 10px;
+    margin-top: 10px;
+
     text-align: center;
-    background: #151c30;
-    color: #aab4c7;
+    color: #d8c6a5;
 }
 
-/* Mobile */
+/* =========================
+   15. DIVIDER
+========================= */
 
-@media(max-width: 650px) {
-    .navbar {
-        flex-direction: column;
-        gap: 15px;
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin: 22px 0;
+}
+
+.divider span {
+    flex: 1;
+    height: 1px;
+
+    background: #33302b;
+}
+
+.divider p {
+    color: #777;
+    font-size: 9px;
+}
+
+/* =========================
+   16. GOOGLE BUTTON
+========================= */
+
+.google-btn {
+    width: 100%;
+    height: 42px;
+
+    background: #100e0b;
+    color: #ddd;
+
+    border: 1px solid #37332e;
+
+    font-size: 10px;
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.google-btn:hover {
+    background: #1b1711;
+    border-color: #bca783;
+}
+
+.google-btn b {
+    color: #4285f4;
+    margin-right: 8px;
+    font-size: 14px;
+}
+
+/* =========================
+   17. SIGNUP
+========================= */
+
+.signup {
+    text-align: center;
+
+    margin-top: 25px;
+
+    font-size: 9px;
+    color: #858078;
+}
+
+.signup a {
+    color: #d9c49c;
+
+    text-decoration: none;
+
+    transition: 0.3s;
+}
+
+.signup a:hover {
+    color: #fff0ce;
+    text-decoration: underline;
+}
+
+/* =========================
+   18. FOOTER
+========================= */
+
+.footer {
+    position: absolute;
+    bottom: 20px;
+
+    color: #625d52;
+
+    font-size: 8px;
+    letter-spacing: 3px;
+}
+
+/* =========================
+   19. ANIMATION
+========================= */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
     }
 
-    .nav-links {
-        gap: 12px;
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-
-    .nav-links a,
-    .nav-links button {
-        font-size: 12px;
-    }
-
-    .hero {
-        padding: 60px 7%;
-    }
-
-    .stats {
-        gap: 20px;
-        flex-wrap: wrap;
-    }
-
-    .stats h2 {
-        font-size: 23px;
-    }
-
-    .courses-section,
-    .learning-section {
-        padding: 45px 5%;
-    }
-
-    .course-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-    }
-
-    .course-info {
-        padding: 12px;
-    }
-
-    .course-info h3 {
-        font-size: 15px;
-    }
-
-    .course-card img {
-        height: 120px;
-    }
-
-    .course-info button {
-        font-size: 12px;
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }
 
-@media(max-width: 360px) {
-    .course-grid {
-        grid-template-columns: 1fr;
+/* =========================
+   20. MOBILE RESPONSIVE
+========================= */
+
+@media (max-width: 480px) {
+
+    .background {
+        padding: 30px 0;
+    }
+
+    .login-card {
+        width: 90%;
+        max-width: 380px;
+
+        padding: 27px 22px;
+        margin-top: 100px;
+    }
+
+    .lamp {
+        top: 5px;
+    }
+
+    .light {
+        width: 320px;
+        height: 400px;
+    }
+
+    h2 {
+        font-size: 25px;
+    }
+
+    .footer {
+        font-size: 7px;
+        letter-spacing: 2px;
+    }
+}
+
+/* =========================
+   21. SMALL MOBILE
+========================= */
+
+@media (max-width: 350px) {
+
+    .login-card {
+        width: 94%;
+        padding: 22px 16px;
+    }
+
+    .subtitle {
+        font-size: 9px;
     }
 }
