@@ -1,91 +1,74 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dark Login Page</title>
+    <title>Typing Speed Test</title>
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
 
-    <div class="background">
-        
-<div class="lamp" id="lamp">
-    <div class="wire"></div>
-    <div class="lamp-head"></div>
-    <div class="light"></div>
-</div>
+    <div class="container">
 
-            
-            
-        
-        </>
+        <header>
+            <h1>⌨️ TypeMaster</h1>
+            <button id="themeBtn">🌙</button>
+        </header>
 
-        <div class="login-card">
+        <p class="subtitle">Test your typing speed and accuracy!</p>
 
-            <div class="tabs">
-                <span class="active">WELCOME</span>
-                <span>ACCESS</span>
+        <div class="stats">
+
+            <div class="stat">
+                <h2 id="timer">60</h2>
+                <p>Time Left</p>
             </div>
 
-            <h2>Sign in</h2>
-            <p class="subtitle">Welcome back! Please enter your details.</p>
-
-            <form id="loginForm">
-
-                <label>Email Address</label>
-                <input type="email" id="email"
-                    placeholder="Enter your email" required>
-
-                <div class="password-heading">
-                    <label>Password</label>
-                    <a href="#">Forgot password?</a>
-                </div>
-
-                <div class="password-box">
-                    <input type="password" id="password"
-                        placeholder="Enter your password" required>
-                    <span id="togglePassword">◉</span>
-                </div>
-
-                <div class="remember">
-                    <input type="checkbox" id="remember">
-                    <label for="remember">Keep me signed in</label>
-                </div>
-
-                <button type="submit" class="login-btn">
-                    Sign in
-                </button>
-
-                <div id="message"></div>
-
-            </form>
-
-            <div class="divider">
-                <span></span>
-                <p>OR</p>
-                <span></span>
+            <div class="stat">
+                <h2 id="wpm">0</h2>
+                <p>WPM</p>
             </div>
 
-            <button class="google-btn" type="button">
-                <b>G</b> Continue with Google
-            </button>
+            <div class="stat">
+                <h2 id="accuracy">100%</h2>
+                <p>Accuracy</p>
+            </div>
 
-            <p class="signup">
-                Don't have an account?
-                <a href="#">Create account</a>
-            </p>
+            <div class="stat">
+                <h2 id="mistakes">0</h2>
+                <p>Mistakes</p>
+            </div>
 
         </div>
 
-        <div class="footer">
-            DESIGNED FOR YOUR EXPERIENCE
+        <div class="best-score">
+            🏆 Best Score: <span id="bestScore">0</span> WPM
         </div>
+
+        <div class="typing-box">
+
+            <h3>Type the following paragraph:</h3>
+
+            <div id="paragraph"></div>
+
+            <textarea
+                id="inputArea"
+                placeholder="Start typing here..."
+                disabled
+            ></textarea>
+
+        </div>
+
+        <div class="buttons">
+            <button id="startBtn">Start Test</button>
+            <button id="restartBtn">Restart</button>
+        </div>
+
+        <div id="result"></div>
 
     </div>
 
     <script src="script.js"></script>
+
 </body>
 </html>
