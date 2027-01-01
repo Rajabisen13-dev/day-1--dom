@@ -1,1 +1,92 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat Application</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
+<div class="chat-container">
+
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2>Messages</h2>
+            <span>✉️</span>
+        </div>
+
+        <input type="text" id="search" placeholder="Search contacts...">
+
+        <div class="contact active" onclick="openChat('Rahul')">
+            <div class="avatar">R</div>
+            <div>
+                <h3>Rahul</h3>
+                <p>Hey! What's up?</p>
+            </div>
+            <span class="online"></span>
+        </div>
+
+        <div class="contact" onclick="openChat('Priya')">
+            <div class="avatar">P</div>
+            <div>
+                <h3>Priya</h3>
+                <p>See you tomorrow!</p>
+            </div>
+        </div>
+
+        <div class="contact" onclick="openChat('Aman')">
+            <div class="avatar">A</div>
+            <div>
+                <h3>Aman</h3>
+                <p>Thank you bro!</p>
+            </div>
+        </div>
+    </aside>
+
+    <main class="chat-area">
+
+        <header class="chat-header">
+            <div class="avatar" id="chatAvatar">R</div>
+            <div>
+                <h3 id="chatName">Rahul</h3>
+                <p>Online</p>
+            </div>
+        </header>
+
+        <section class="messages" id="messages">
+            <div class="message received">
+                Hey! What's up?
+                <small>10:30 AM</small>
+            </div>
+
+            <div class="message sent">
+                I'm good! How are you?
+                <small>10:32 AM</small>
+            </div>
+
+            <div class="message received">
+                I'm also good 😊
+                <small>10:33 AM</small>
+            </div>
+        </section>
+
+        <footer class="message-input">
+            <input
+                type="text"
+                id="messageInput"
+                placeholder="Type your message..."
+            >
+
+            <button id="sendBtn">➤</button>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+```
